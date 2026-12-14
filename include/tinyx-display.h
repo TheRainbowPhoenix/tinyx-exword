@@ -19,11 +19,22 @@ extern "C" {
  * The initial memory display is depth-24 in 32 bits per pixel.  Pixel words
  * use these native-endian X11 masks; on little-endian hosts bytes are B,G,R,X.
  */
+/* The 4 MiB target may trade colour precision for 165 KiB of RAM.
+ * RGB565 stays the default, with no change to physical LCD format. */
+#ifdef TINYX_DP5_RGB332
+#define TINYX_MEMORY_DISPLAY_DEPTH 8
+#define TINYX_MEMORY_DISPLAY_BITS_PER_PIXEL 8
+#define TINYX_MEMORY_DISPLAY_RED_MASK   UINT32_C(0x000000e0)
+#define TINYX_MEMORY_DISPLAY_GREEN_MASK UINT32_C(0x0000001c)
+#define TINYX_MEMORY_DISPLAY_BLUE_MASK  UINT32_C(0x00000003)
+#else
 #define TINYX_MEMORY_DISPLAY_DEPTH 16
 #define TINYX_MEMORY_DISPLAY_BITS_PER_PIXEL 16
 #define TINYX_MEMORY_DISPLAY_RED_MASK   UINT32_C(0x0000f800)
 #define TINYX_MEMORY_DISPLAY_GREEN_MASK UINT32_C(0x000007e0)
 #define TINYX_MEMORY_DISPLAY_BLUE_MASK  UINT32_C(0x0000001f)
+#endif
+#define TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL (TINYX_MEMORY_DISPLAY_BITS_PER_PIXEL / 8)
 
 typedef struct {
     uint32_t visualClass;
@@ -50,7 +61,7 @@ typedef struct {
     /* Zero selects 75 DPI initially and preserves DPI during resize. */
     uint32_t widthMM;
     uint32_t heightMM;
-    /* Zero selects width * 2 rounded up to 4 bytes; explicit stride must cover the row. */
+    /* Zero selects width * bytes-per-pixel rounded up to 4 bytes; explicit stride must cover the row. */
     size_t strideBytes;
     /*
      * Optional borrowed buffer. When NULL, the display allocates and owns

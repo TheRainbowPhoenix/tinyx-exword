@@ -15,3 +15,9 @@ upstream test suite assumes 24-bit root and additional fonts; the EX-word
 integration regression is the compatibility gate for this branch.
 
 4 MiB is an experimental *whole guest* goal, not a proven fit.
+
+Optional compile definition TINYX_DP5_RGB332 selects an 8-bit TrueColor
+root (masks e0/1c/03), reducing the 528x320 root allocation from 337920 to
+168960 bytes. The embedder must supply matching topology and convert the
+pixels to physical RGB565; the 16-bit default remains unchanged. This is
+an experimental 4 MiB colour-quality tradeoff, not a proven RAM fit.

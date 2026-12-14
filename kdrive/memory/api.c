@@ -161,11 +161,11 @@ ValidateFramebuffer(const tinyx_framebuffer_config *framebuffer)
         !framebuffer->width || !framebuffer->height ||
         framebuffer->width > 32767 || framebuffer->height > 32767 ||
         framebuffer->width_mm > 32767 || framebuffer->height_mm > 32767 ||
-        (uint64_t)framebuffer->width * 2 + 3 > (uint64_t)SIZE_MAX)
+        (uint64_t)framebuffer->width * TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL + 3 > (uint64_t)SIZE_MAX)
         return 0;
     stride = framebuffer->stride_bytes ? framebuffer->stride_bytes :
-        (((size_t)framebuffer->width * 2 + 3) & ~(size_t)3);
-    if (stride < (((size_t)framebuffer->width * 2 + 3) & ~(size_t)3) || stride > INT_MAX ||
+        (((size_t)framebuffer->width * TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL + 3) & ~(size_t)3);
+    if (stride < (((size_t)framebuffer->width * TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL + 3) & ~(size_t)3) || stride > INT_MAX ||
         (stride & 3) || framebuffer->height > SIZE_MAX / stride)
         return 0;
     if (framebuffer->pixels &&

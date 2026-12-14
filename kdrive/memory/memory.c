@@ -39,10 +39,10 @@ TinyXMemoryValidateConfig(const TinyXMemoryDisplayConfig *config,
         return 0;
     if (config->width > 32767 || config->height > 32767 ||
         config->widthMM > 32767 || config->heightMM > 32767 ||
-        config->width > (uint32_t)((SIZE_MAX - 3) / 2))
+        config->width > (uint32_t)((SIZE_MAX - 3) / TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL))
         return 0;
 
-    minimumStride = (((size_t)config->width * 2 + 3) & ~(size_t)3);
+    minimumStride = (((size_t)config->width * TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL + 3) & ~(size_t)3);
     *stride = config->strideBytes ? config->strideBytes : minimumStride;
     if (*stride < minimumStride || *stride > INT_MAX || (*stride & 3) != 0)
         return 0;
@@ -280,7 +280,7 @@ TinyXMemoryScreenInit(KdScreenInfo *screen)
     screen->height_mm = memoryConfig.heightMM;
     screen->fb.depth = TINYX_MEMORY_DISPLAY_DEPTH;
     screen->fb.bitsPerPixel = TINYX_MEMORY_DISPLAY_BITS_PER_PIXEL;
-    screen->fb.pixelStride = memoryConfig.strideBytes / 2;
+    screen->fb.pixelStride = memoryConfig.strideBytes / TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL;
     screen->fb.byteStride = memoryConfig.strideBytes;
     screen->fb.frameBuffer = priv->pixels;
     screen->fb.visuals = 1 << TrueColor;
@@ -399,7 +399,7 @@ TinyXMemoryResize(const TinyXMemoryDisplayConfig *config,
     screen->height = replacement.height;
     screen->width_mm = mmWidth;
     screen->height_mm = mmHeight;
-    screen->fb.pixelStride = stride / 2;
+    screen->fb.pixelStride = stride / TINYX_MEMORY_DISPLAY_BYTES_PER_PIXEL;
     screen->fb.byteStride = stride;
     screen->fb.frameBuffer = pixels;
     screen->memory_base = pixels;
