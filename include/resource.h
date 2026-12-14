@@ -87,6 +87,9 @@ typedef unsigned long RESTYPE;
 
 /* bits and fields within a resource id */
 #define RESOURCE_AND_CLIENT_COUNT   29			/* 29 bits for XIDs */
+#if MAXCLIENTS == 16
+#define RESOURCE_CLIENT_BITS	4
+#endif
 #if MAXCLIENTS == 64
 #define RESOURCE_CLIENT_BITS	6
 #endif

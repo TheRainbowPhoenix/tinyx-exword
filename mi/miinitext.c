@@ -202,36 +202,36 @@ InitExtensions(argc, argv)
     char	*argv[];
 {
     XInputExtensionInit();
-    if (!noShapeExtension) ShapeExtensionInit();
+    /* DP5 lowmem: omit ShapeExtensionInit(); */
 #ifndef TINYX_NO_MITSHM
-    if (!noMITShmExtension) ShmExtensionInit();
+    /* DP5 lowmem: omit ShmExtensionInit(); */
 #endif
-    if (!noTestExtensions) XTestExtensionInit();
+    /* DP5 lowmem: omit XTestExtensionInit(); */
     if (!noBigReqExtension) BigReqExtensionInit();
 #if defined(SCREENSAVER) && !defined(PRINT_ONLY_SERVER)
-    if (!noScreenSaverExtension) ScreenSaverExtensionInit ();
+    /* DP5 lowmem: omit ScreenSaverExtensionInit (); */
 #endif
-    if (!noSyncExtension) SyncExtensionInit();
+    /* DP5 lowmem: omit SyncExtensionInit(); */
     if (!noXCMiscExtension) XCMiscExtensionInit();
 #ifdef DBE
-    if (!noDbeExtension) DbeExtensionInit();
+    /* DP5 lowmem: omit DbeExtensionInit(); */
 #endif
 #if defined(DPMSExtension) && !defined(NO_HW_ONLY_EXTS)
     if (!noDPMSExtension) DPMSExtensionInit();
 #endif
 #ifdef XF86BIGFONT
-    if (!noXFree86BigfontExtension) XFree86BigfontExtensionInit();
+    /* DP5 lowmem: omit XFree86BigfontExtensionInit(); */
 #endif
 #if !defined(PRINT_ONLY_SERVER) && !defined(NO_HW_ONLY_EXTS)
 #endif
     /* must be before Render to layer DisplayCursor correctly */
-    if (!noXFixesExtension) XFixesExtensionInit();
-    if (!noRenderExtension) RenderExtensionInit();
-    if (!noRRExtension) RRExtensionInit();
+    /* DP5 lowmem: omit XFixesExtensionInit(); */
+    /* DP5 lowmem: omit RenderExtensionInit(); */
+    /* DP5 lowmem: omit RRExtensionInit(); */
 #ifdef RES
-    if (!noResExtension) ResExtensionInit();
+    /* DP5 lowmem: omit ResExtensionInit(); */
 #endif
-    if (!noDamageExtension) DamageExtensionInit();
+    /* DP5 lowmem: omit DamageExtensionInit(); */
 }
 
 void

@@ -119,8 +119,8 @@ static void RebuildTable(int    /*client */
 
 #define SERVER_MINID 32
 
-#define INITBUCKETS 64
-#define INITHASHSIZE 6
+#define INITBUCKETS 16
+#define INITHASHSIZE 4
 #define MAXHASHSIZE 11
 
 typedef struct _Resource {
@@ -263,6 +263,10 @@ Hash(int client, register XID id)
 {
     id &= RESOURCE_ID_MASK;
     switch (clientTable[client].hashsize) {
+    case 4:
+        return ((int) (0x00F & (id ^ (id >> 4) ^ (id >> 8) ^ (id >> 12))));
+    case 5:
+        return ((int) (0x01F & (id ^ (id >> 5) ^ (id >> 10) ^ (id >> 15))));
     case 6:
         return ((int) (0x03F & (id ^ (id >> 6) ^ (id >> 12))));
     case 7:

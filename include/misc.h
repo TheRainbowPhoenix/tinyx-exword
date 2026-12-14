@@ -87,7 +87,7 @@ extern unsigned long serverGeneration;
 #ifndef MAXSCREENS
 #define MAXSCREENS	16
 #endif
-#define MAXCLIENTS	256
+#define MAXCLIENTS	16 /* 15 external slots; DP5 host admits five */
 #define MAXDITS		1
 #define MAXEXTENSIONS	128
 #define MAXFORMATS	8
